@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAEB HUB Loader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #101010; color: #E0E0E0; font-family: 'Roboto Mono', monospace;
+            display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; padding: 20px; box-sizing: border-box;
+        }
+        .loader-container {
+            background-color: #1C1C1C; border-radius: 12px; border: 1px solid #333;
+            width: 100%; max-width: 700px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+        .loader-header {
+            background-color: #252525; padding: 15px 25px; display: flex;
+            justify-content: space-between; align-items: center; border-bottom: 1px solid #333;
+        }
+        .loader-header h1 { margin: 0; font-size: 22px; color: #FFFFFF; font-weight: 700; }
+        #copyButton {
+            background-color: #5865F2; color: #FFFFFF; border: none; padding: 10px 20px;
+            border-radius: 6px; font-family: 'Roboto Mono', monospace; font-weight: 700;
+            font-size: 16px; cursor: pointer; transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        #copyButton:hover { background-color: #4752C4; }
+        #copyButton:active { transform: scale(0.97); }
+        .code-area { padding: 25px; background-color: #181818; overflow-x: auto; white-space: pre; }
+        code { font-family: 'Roboto Mono', monospace; font-size: 14px; line-height: 1.5; color: #C5C8C6; }
+    </style>
+</head>
+<body>
+    <div class="loader-container">
+        <div class="loader-header">
+            <h1>VAEB HUB</h1>
+            <button id="copyButton">Copy</button>
+        </div>
+        <div class="code-area">
+            <!-- ЭТА КОМАНДА БУДЕТ КОПИРОВАТЬСЯ -->
+            <code id="scriptCode">loadstring(game:HttpGet("https://vaeb-hub.pages.dev/loader.lua"))()</code>
+        </div>
+    </div>
+    <script>
+        const copyButton = document.getElementById('copyButton');
+        const scriptCode = document.getElementById('scriptCode');
+        // ЗАМЕНИТЕ 'vaeb-hub.pages.dev' НА ВАШ РЕАЛЬНЫЙ ДОМЕН!
+        const domain = window.location.host; 
+        const scriptToCopy = `loadstring(game:HttpGet("https://${domain}/loader.lua"))()`;
+        scriptCode.innerText = scriptToCopy;
+
+        copyButton.addEventListener('click', () => {
+            navigator.clipboard.writeText(scriptToCopy).then(() => {
+                copyButton.innerText = 'Copied!';
+                copyButton.style.backgroundColor = '#2ECC71';
+                setTimeout(() => {
+                    copyButton.innerText = 'Copy';
+                    copyButton.style.backgroundColor = '#5865F2';
+                }, 2000);
+            }).catch(err => {
+                copyButton.innerText = 'Error!';
+                copyButton.style.backgroundColor = '#E74C3C';
+            });
+        });
+    </script>
+</body>
+</html>
